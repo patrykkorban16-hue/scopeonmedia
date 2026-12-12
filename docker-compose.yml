@@ -54,7 +54,7 @@ services:
     volumes: [objects:/data]
 
   ollama:
-    image: ollama/ollama:0.40.16@sha256:910d0d8107b538fb0894e63163eb195de0cc7aefcbc666dc62d3b18f71124592
+    image: ollama/ollama:0.40.19@sha256:7e8c7ba387b11b09dcce1eff1118b1ab433564ed263434a7730c209f2ee346f4
     restart: unless-stopped
     # certs/: opcjonalne dodatkowe CA (sieć z inspekcją TLS – proxy firmowe, antywirus); pusty katalog = bez zmian
     volumes: [ollama:/root/.ollama, ./certs:/extra-ca:ro]
@@ -68,7 +68,7 @@ services:
     # deploy: { resources: { reservations: { devices: [{ driver: nvidia, count: all, capabilities: [gpu] }] } } }
 
   ollama-init:   # jednorazowe pobranie modeli open source (Gemma 4 + Qwen3-Embedding, Apache 2.0)
-    image: ollama/ollama:0.40.16@sha256:910d0d8107b538fb0894e63163eb195de0cc7aefcbc666dc62d3b18f71124592
+    image: ollama/ollama:0.40.19@sha256:7e8c7ba387b11b09dcce1eff1118b1ab433564ed263434a7730c209f2ee346f4
     environment:
       OLLAMA_HOST: http://ollama:11434
       IW_LLM_MODEL: ${IW_LLM_MODEL:-gemma4:e2b}
